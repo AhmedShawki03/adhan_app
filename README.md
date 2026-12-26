@@ -1,4 +1,4 @@
-# simple_adhan
+# adhan
 
 A new Flutter project.
 
