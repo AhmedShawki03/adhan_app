@@ -22,6 +22,15 @@ object AlarmSchedulerHelper {
     private const val PREFS_NAME = "adhan_native_alarms"
     private const val KEY_ALARMS = "scheduled_alarms_json"
     private const val KEY_IDS = "scheduled_alarm_ids_json"
+    private const val KEY_CONFIG = "adhan_config_json"
+
+    fun saveConfig(context: Context, config: Map<String, Any?>) {
+        val obj = org.json.JSONObject(config)
+        context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+            .edit()
+            .putString(KEY_CONFIG, obj.toString())
+            .apply()
+    }
 
     fun saveAndSchedule(context: Context, alarms: List<Map<String, Any?>>) {
         val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
@@ -72,6 +81,83 @@ object AlarmSchedulerHelper {
             .apply()
     }
 
+
+    fun rescheduleFromConfig(context: Context) {
+        val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+        val rawConfig = prefs.getString(KEY_CONFIG, null)
+        if (rawConfig == null) {
+            rescheduleFromStorage(context)
+            return
+        }
+        try {
+            val cfg = org.json.JSONObject(rawConfig)
+            val lat = cfg.getDouble("latitude")
+            val lon = cfg.getDouble("longitude")
+            val tz = cfg.getDouble("timezoneOffsetHours")
+            val methodIdx = cfg.getInt("methodIndex")
+            val madhabIdx = cfg.getInt("madhabIndex")
+            val fajrPath = cfg.optString("fajrAudioPath", "")
+            val generalPath = cfg.optString("generalAudioPath", "")
+            val silentBypass = cfg.optBoolean("playInSilentMode", true)
+            val isArabic = cfg.optBoolean("isArabic", true)
+
+            val enabledMap = mapOf(
+                "fajr" to cfg.optBoolean("enabledFajr", true),
+                "dhuhr" to cfg.optBoolean("enabledDhuhr", true),
+                "asr" to cfg.optBoolean("enabledAsr", true),
+                "maghrib" to cfg.optBoolean("enabledMaghrib", true),
+                "isha" to cfg.optBoolean("enabledIsha", true)
+            )
+
+            val now = System.currentTimeMillis()
+            val alarms = mutableListOf<Map<String, Any?>>()
+            var reqId = 1000
+            val cal = java.util.Calendar.getInstance()
+
+            for (dayOffset in 0 until 7) {
+                val dayCal = (cal.clone() as java.util.Calendar).apply {
+                    add(java.util.Calendar.DAY_OF_YEAR, dayOffset)
+                }
+                val schedule = NativePrayerCalculator.calculateForDate(
+                    year = dayCal.get(java.util.Calendar.YEAR),
+                    month = dayCal.get(java.util.Calendar.MONTH) + 1,
+                    day = dayCal.get(java.util.Calendar.DAY_OF_MONTH),
+                    latitude = lat,
+                    longitude = lon,
+                    timezoneOffsetHours = tz,
+                    methodIndex = methodIdx,
+                    madhabIndex = madhabIdx
+                )
+
+                val items = listOf(
+                    "fajr" to schedule.fajr,
+                    "dhuhr" to schedule.dhuhr,
+                    "asr" to schedule.asr,
+                    "maghrib" to schedule.maghrib,
+                    "isha" to schedule.isha
+                )
+                for ((name, timeMs) in items) {
+                    reqId++
+                    if (enabledMap[name] != true || timeMs <= now) continue
+                    alarms.add(
+                        mapOf(
+                            "id" to reqId,
+                            "prayerName" to name,
+                            "triggerAtMillis" to timeMs,
+                            "audioPath" to if (name == "fajr") fajrPath else generalPath,
+                            "playInSilentMode" to silentBypass,
+                            "title" to if (isArabic) "حان الآن موعد الصلاة" else "Prayer Time",
+                            "body" to name
+                        )
+                    )
+                }
+            }
+            saveAndSchedule(context, alarms)
+        } catch (_: Exception) {
+            rescheduleFromStorage(context)
+        }
+    }
+    
     fun rescheduleFromStorage(context: Context) {
         val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
         val raw = prefs.getString(KEY_ALARMS, null) ?: return
