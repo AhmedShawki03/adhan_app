@@ -101,7 +101,25 @@ class AlarmSchedulerService {
     }
 
     try {
-      await _channel.invokeMethod('scheduleAlarms', {'alarms': alarms});
+      await _channel.invokeMethod('scheduleAlarms', {
+        'alarms': alarms,
+        'config': {
+          'latitude': settings.latitude,
+          'longitude': settings.longitude,
+          'timezoneOffsetHours': settings.timezoneOffsetHours,
+          'methodIndex': settings.calculationMethod.index,
+          'madhabIndex': settings.asrMadhab.index,
+          'fajrAudioPath': settings.fajrAudioPath,
+          'generalAudioPath': settings.generalAudioPath,
+          'playInSilentMode': settings.playInSilentMode,
+          'isArabic': settings.isArabic,
+          'enabledFajr': settings.enabledPrayers[PrayerType.fajr] ?? true,
+          'enabledDhuhr': settings.enabledPrayers[PrayerType.dhuhr] ?? true,
+          'enabledAsr': settings.enabledPrayers[PrayerType.asr] ?? true,
+          'enabledMaghrib': settings.enabledPrayers[PrayerType.maghrib] ?? true,
+          'enabledIsha': settings.enabledPrayers[PrayerType.isha] ?? true,
+        },
+      });
     } catch (e) {
       debugPrint('scheduleAlarms error: $e');
     }
