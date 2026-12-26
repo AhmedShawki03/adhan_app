@@ -66,6 +66,11 @@ class MainActivity : FlutterActivity() {
                 "scheduleAlarms" -> {
                     @Suppress("UNCHECKED_CAST")
                     val alarms = call.argument<List<Map<String, Any?>>>("alarms") ?: emptyList()
+                    @Suppress("UNCHECKED_CAST")
+                    val config = call.argument<Map<String, Any?>>("config")
+                    if (config != null) {
+                        AlarmSchedulerHelper.saveConfig(applicationContext, config)
+                    }
                     AlarmSchedulerHelper.saveAndSchedule(applicationContext, alarms)
                     result.success(true)
                 }
