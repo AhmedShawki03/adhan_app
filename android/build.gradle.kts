@@ -17,12 +17,12 @@ subprojects {
     project.layout.buildDirectory.value(newSubprojectBuildDir)
 }
 subprojects {
-    project.evaluationDependsOn(":app")
     plugins.withId("com.android.library") {
         extensions.configure<com.android.build.api.dsl.LibraryExtension>("android") {
             compileSdk = 36
         }
     }
+    project.evaluationDependsOn(":app")
 }
 
 tasks.register<Delete>("clean") {
