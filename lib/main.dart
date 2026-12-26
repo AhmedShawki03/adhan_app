@@ -60,7 +60,7 @@ class _SimpleAdhanAppState extends State<SimpleAdhanApp> {
         return MaterialApp(
           navigatorKey: _navKey,
           debugShowCheckedModeBanner: false,
-          title: isArabic ? 'الأذان البسيط' : 'Simple Adhan',
+          title: isArabic ? 'الأذان' : 'Adhan',
           locale: Locale(isArabic ? 'ar' : 'en'),
           supportedLocales: const [
             Locale('ar'),
