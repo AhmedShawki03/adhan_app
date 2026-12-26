@@ -45,6 +45,7 @@ class AdhanAlarmReceiver : BroadcastReceiver() {
                 context.startService(serviceIntent)
             }
         } finally {
+            AlarmSchedulerHelper.rescheduleFromConfig(context)
             if (wakeLock.isHeld) {
                 wakeLock.release()
             }
