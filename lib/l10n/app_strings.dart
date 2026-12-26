@@ -4,7 +4,7 @@ class AppStrings {
   AppStrings(this.isArabic);
   final bool isArabic;
 
-  String get appTitle => isArabic ? 'الأذان البسيط' : 'Simple Adhan';
+  String get appTitle => isArabic ? 'الأذان' : 'Simple Adhan';
   String get nextPrayer => isArabic ? 'الصلاة القادمة' : 'Next Prayer';
   String get remainingForAdhan =>
       isArabic ? 'متبقي على الأذان' : 'Remaining until Adhan';
@@ -102,7 +102,7 @@ class AppStrings {
       : '4 Rakaat before Fard (Ghayr Muakkadah)';
 
   String get close => isArabic ? 'إغلاق' : 'Close';
-  String get upcomingPrefix => isArabic ? 'القادمة:' : 'Next:';
+  String get upcomingPrefix => isArabic ? 'الصلاة القادمة:' : 'Next:';
   String get remainingShort => isArabic ? 'متبقي' : 'in';
 
   // Location & Audio pickers
