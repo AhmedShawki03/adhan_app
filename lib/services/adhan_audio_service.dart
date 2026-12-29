@@ -35,7 +35,7 @@ class AdhanAudioService {
   static final AdhanAudioService instance = AdhanAudioService._();
 
   static const String folderName = 'أصوات الاذان';
-  static const String defaultFajrFileName = 'azan2.mp3';
+  static const String defaultFajrFileName = 'azanFajr.mp3';
   static const String defaultGeneralFileName = 'azan.mp3';
 
   final AudioPlayer _player = AudioPlayer();
