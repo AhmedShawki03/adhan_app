@@ -102,7 +102,8 @@ class AdhanSettingsScreen extends StatelessWidget {
                   // Fajr Adhan Card
                   _AudioSelectionCard(
                     title: strings.fajrAdhan,
-                    fileName: fajrInfo?.name ?? AdhanAudioService.defaultFajrFileName,
+                    fileName:
+                        fajrInfo?.name ?? AdhanAudioService.defaultFajrFileName,
                     fileSize: fajrInfo?.formattedSize ?? '',
                     fileIconColor: AppColors.sageAccent,
                     pickButtonColor: AppColors.warmBeige,
@@ -124,8 +125,8 @@ class AdhanSettingsScreen extends StatelessWidget {
                   // General Adhan Card
                   _AudioSelectionCard(
                     title: strings.otherPrayersAdhan,
-                    fileName:
-                        generalInfo?.name ?? AdhanAudioService.defaultGeneralFileName,
+                    fileName: generalInfo?.name ??
+                        AdhanAudioService.defaultGeneralFileName,
                     fileSize: generalInfo?.formattedSize ?? '',
                     fileIconColor: AppColors.slateBlue,
                     pickButtonColor: AppColors.sageSurface,
@@ -310,7 +311,7 @@ class AdhanSettingsScreen extends StatelessWidget {
                           value: settings.use24Hour,
                           onChanged: controller.toggle24Hour,
                           activeTrackColor: AppColors.slateBlue,
-                          activeColor: Colors.white,
+                          activeThumbColor: Colors.white,
                           inactiveTrackColor: AppColors.switchInactiveTrack,
                           inactiveThumbColor: AppColors.switchInactiveThumb,
                           trackOutlineColor:
@@ -362,7 +363,7 @@ class AdhanSettingsScreen extends StatelessWidget {
                           value: settings.playInSilentMode,
                           onChanged: controller.toggleSilentMode,
                           activeTrackColor: AppColors.slateBlue,
-                          activeColor: Colors.white,
+                          activeThumbColor: Colors.white,
                           inactiveTrackColor: AppColors.switchInactiveTrack,
                           inactiveThumbColor: AppColors.switchInactiveThumb,
                           trackOutlineColor:

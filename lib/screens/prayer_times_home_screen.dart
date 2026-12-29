@@ -373,7 +373,7 @@ class _PrayerRowCard extends StatelessWidget {
             value: isEnabled,
             onChanged: onToggle,
             activeTrackColor: AppColors.slateBlue,
-            activeColor: Colors.white,
+            activeThumbColor: Colors.white,
             inactiveTrackColor: AppColors.switchInactiveTrack,
             inactiveThumbColor: AppColors.switchInactiveThumb,
             trackOutlineColor: WidgetStateProperty.all(Colors.transparent),

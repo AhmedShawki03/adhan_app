@@ -35,7 +35,7 @@ class AdhanAudioService {
   static final AdhanAudioService instance = AdhanAudioService._();
 
   static const String folderName = 'أصوات الاذان';
-  static const String defaultFajrFileName = 'azan2.mp3';
+  static const String defaultFajrFileName = 'azanFajr.mp3';
   static const String defaultGeneralFileName = 'azan.mp3';
 
   final AudioPlayer _player = AudioPlayer();
@@ -114,14 +114,12 @@ class AdhanAudioService {
   }
 
   Future<AdhanAudioFile?> pickAndImportAudioFile() async {
-    final result = await FilePicker.platform.pickFiles(
+    final picked = await FilePicker.pickFile(
       type: FileType.custom,
       allowedExtensions: ['mp3', 'wav', 'm4a', 'aac', 'ogg', 'flac'],
-      allowMultiple: false,
     );
-    if (result == null || result.files.isEmpty) return null;
+    if (picked == null) return null;
 
-    final picked = result.files.first;
     final sourcePath = picked.path;
     if (sourcePath == null) return null;
 

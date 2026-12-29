@@ -47,7 +47,7 @@ class AdhanAlertScreen extends StatelessWidget {
                         stops: const [0.45, 0.85, 1.0],
                         colors: [
                           Colors.transparent,
-                          AppColors.background.withOpacity(0.78),
+                          AppColors.background.withValues(alpha: 0.78),
                           AppColors.background,
                         ],
                       ),
@@ -63,7 +63,7 @@ class AdhanAlertScreen extends StatelessWidget {
                       vertical: 6,
                     ),
                     decoration: BoxDecoration(
-                      color: AppColors.cardWhite.withOpacity(0.92),
+                      color: AppColors.cardWhite.withValues(alpha: 0.92),
                       borderRadius: BorderRadius.circular(20),
                     ),
                     child: Text(
